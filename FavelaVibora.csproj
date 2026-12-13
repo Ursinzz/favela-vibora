@@ -9,13 +9,11 @@
     <Nullable>disable</Nullable>
     <ImplicitUsings>disable</ImplicitUsings>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
-    <DebugType>embedded</DebugType
+    <DebugType>embedded</DebugType>
   </PropertyGroup>
 
   <ItemGroup>
-    <!-- BepInEx IL2CPP (o mesmo usado pelos outros mods) -->
     <PackageReference Include="BepInEx.Unity.IL2CPP" Version="6.0.0-be.738" PrivateAssets="all" ExcludeAssets="runtime" />
-    <!-- Bibliotecas do Among Us. Se o build reclamar de versão, troque o "*" pela versão do seu jogo. -->
     <PackageReference Include="AmongUs.GameLibs.Steam" Version="*" PrivateAssets="all" />
   </ItemGroup>
 
