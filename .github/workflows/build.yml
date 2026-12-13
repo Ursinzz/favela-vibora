@@ -14,6 +14,19 @@ jobs:
         with:
           dotnet-version: 8.0.x
 
+      - name: Diagnostico
+        continue-on-error: true
+        run: |
+          ls -la
+          echo "---- fontes de pacotes ----"
+          dotnet nuget list source
+          echo "---- restore ----"
+          dotnet restore FavelaVibora.csproj --force
+          echo "---- versao resolvida ----"
+          grep -n '"AmongUs.GameLibs.Steam' obj/project.assets.json | head -20
+          echo "---- conteudo do pacote ----"
+          ls -R ~/.nuget/packages/amongus.gamelibs.steam | head -60
+
       - name: Compilar
         run: dotnet build FavelaVibora.csproj -c Release
 
