@@ -1,0 +1,36 @@
+MOD: FAVELA VIBORA - MODO HISTORIA (Among Us)
+=============================================
+
+COMO USAR (mesmo metodo do GitHub dos outros mods)
+1. Crie um repositorio no GitHub e envie TODO o conteudo desta pasta
+   (FavelaVibora.csproj, Plugin.cs, Story.cs e a pasta .github).
+2. Va na aba "Actions" -> "Build DLL" -> espere ficar verde.
+3. Baixe o artefato "FavelaVibora-DLL" (dentro dele esta FavelaVibora.dll).
+4. Coloque a DLL em:  Among Us/BepInEx/plugins/
+5. Abra o jogo -> Modo Pratica -> Mira HQ -> o modo historia comeca.
+
+CONTROLES
+- Andar: normal do jogo
+- E: conversar / interagir
+- 1 e 2: escolher resposta (ou clique com o mouse)
+- No minigame da pizza: 1 a 4 (ou clique)
+
+SE O BUILD DER ERRO
+- Cole aqui o erro que aparecer no GitHub Actions que eu corrijo.
+- Se reclamar da versao do AmongUs.GameLibs, troque o "*" no
+  FavelaVibora.csproj pela versao do seu jogo.
+
+ROUPAS (chapeus/trajes)
+- Ao abrir o modo historia o mod cria o arquivo
+  BepInEx/favela_cosmeticos.txt com todos os chapeus, roupas e visores
+  do seu jogo. Se algum personagem ficar sem a roupa certa
+  (boina do Juan, traje de caixa do Gelado, avental da Padeira, bone do
+  Pedro, topete do SLAP), me mande o nome certo que eu ajusto.
+
+AJUSTES RAPIDOS (topo do Story.cs)
+- Tempo ate o Ursinz cansar na fuga, velocidades, altura das orelhas do
+  Caramelo, distancia de conversa.
+
+OTIMIZACAO
+- Todo o mapa e feito com UM unico sprite compartilhado (sem imagens
+  pesadas), poucos objetos, textos em IMGUI e logica leve de NPC.
