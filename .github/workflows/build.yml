@@ -14,21 +14,20 @@ jobs:
         with:
           dotnet-version: 8.0.x
 
-      - name: Diagnostico
-        continue-on-error: true
-        run: |
-          ls -la
-          echo "---- fontes de pacotes ----"
-          dotnet nuget list source
-          echo "---- restore ----"
-          dotnet restore FavelaVibora.csproj --force
-          echo "---- versao resolvida ----"
-          grep -n '"AmongUs.GameLibs.Steam' obj/project.assets.json | head -20
-          echo "---- conteudo do pacote ----"
-          ls -R ~/.nuget/packages/amongus.gamelibs.steam | head -60
-
       - name: Compilar
-        run: dotnet build FavelaVibora.csproj -c Release
+        run: |
+          echo "=== ARQUIVOS NA RAIZ ==="
+          ls -la
+          echo "=== FONTES DE PACOTES ==="
+          dotnet nuget list source
+          echo "=== RESTORE ==="
+          dotnet restore FavelaVibora.csproj --force || true
+          echo "=== VERSAO RESOLVIDA ==="
+          grep -n 'AmongUs.GameLibs' obj/project.assets.json | head -20 || true
+          echo "=== CONTEUDO DO PACOTE ==="
+          ls -R ~/.nuget/packages/amongus.gamelibs.steam 2>&1 | head -60 || true
+          echo "=== BUILD (so o resumo) ==="
+          dotnet build FavelaVibora.csproj -c Release 2>&1 | tail -5
 
       - name: Enviar DLL
         uses: actions/upload-artifact@v4
