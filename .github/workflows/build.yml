@@ -16,18 +16,18 @@ jobs:
 
       - name: Compilar
         run: |
-          echo "=== ARQUIVOS NA RAIZ ==="
-          ls -la
-          echo "=== FONTES DE PACOTES ==="
-          dotnet nuget list source
-          echo "=== RESTORE ==="
-          dotnet restore FavelaVibora.csproj --force || true
-          echo "=== VERSAO RESOLVIDA ==="
-          grep -n 'AmongUs.GameLibs' obj/project.assets.json | head -20 || true
-          echo "=== CONTEUDO DO PACOTE ==="
-          ls -R ~/.nuget/packages/amongus.gamelibs.steam 2>&1 | head -60 || true
-          echo "=== BUILD (so o resumo) ==="
-          dotnet build FavelaVibora.csproj -c Release 2>&1 | tail -5
+          dotnet restore FavelaVibora.csproj --force
+          P=~/.nuget/packages/amongus.gamelibs.steam/2026.9.29
+          echo "=== PROPS ==="
+          cat $P/build/AmongUs.GameLibs.Steam.props
+          echo "=== NUSPEC ==="
+          cat $P/amongus.gamelibs.steam.nuspec
+          echo "=== DLLs do Unity/Il2Cpp ==="
+          ls $P/build | grep -iE "unityengine|il2cpp|mscorlib" | head -40
+          echo "=== TOTAL DE ARQUIVOS ==="
+          ls $P/build | wc -l
+          echo "=== BUILD ==="
+          dotnet build FavelaVibora.csproj -c Release 2>&1 | grep -E "error|Warn|Error" | head -5
 
       - name: Enviar DLL
         uses: actions/upload-artifact@v4
