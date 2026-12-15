@@ -481,7 +481,7 @@ namespace FavelaVibora
             var pc = UnityEngine.Object.Instantiate(AmongUsClient.Instance.PlayerPrefab);
             pc.PlayerId = (byte)GameData.Instance.GetAvailableId();
             var data = GameData.Instance.AddDummy(pc);
-            AmongUsClient.Instance.Spawn(pc, -2, SpawnFlags.None);
+            AmongUsClient.Instance.Spawn(pc, -2, InnerNet.SpawnFlags.None);
             pc.isDummy = true;
             pc.transform.position = new Vector3(pos.x, pos.y, pos.y / 1000f);
             Try(() => { var db = pc.GetComponent<DummyBehaviour>(); if (db != null) db.enabled = false; });
@@ -553,7 +553,11 @@ namespace FavelaVibora
         {
             try
             {
-                var b = UnityEngine.Object.Instantiate(GameManager.Instance.DeadBodyPrefab);
+                DeadBody proto = null;
+                var allBodies = Resources.FindObjectsOfTypeAll<DeadBody>();
+                if (allBodies != null && allBodies.Length > 0) proto = allBodies[0];
+                if (proto == null) return null;
+                var b = UnityEngine.Object.Instantiate(proto);
                 b.enabled = true;
                 b.ParentId = 250;
                 Try(() => b.Reported = true);
